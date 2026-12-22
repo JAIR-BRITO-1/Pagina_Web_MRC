@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plata & Co. — Joyería Artesanal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --silver-lightest: #F7F7F6;
+    --silver-light: #EBEBEA;
+    --silver-mid: #C8C8C5;
+    --silver-dark: #8A8A87;
+    --silver-deep: #4A4A48;
+    --ink: #1C1C1B;
+    --white: #FEFEFD;
+    --accent: #9B8E7E;
+
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Jost', sans-serif;
+
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2.5rem;
+    --space-xl: 4rem;
+    --space-2xl: 6rem;
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(254, 254, 253, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--silver-light);
+    padding: 0 var(--space-md);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: none;
+    gap: var(--space-lg);
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--silver-deep);
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+
+  .nav-links a:hover {
+    color: var(--ink);
+  }
+
+  .nav-hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+    aria-label: "Menú";
+  }
+
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--ink);
+    transition: var(--transition);
+  }
+
+  .nav-hamburger.open span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+  .nav-hamburger.open span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-hamburger.open span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 60px 0 0 0;
+    background: var(--white);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+  }
+
+  .mobile-menu.open {
+    display: flex;
+  }
+
+  .mobile-menu a {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color var(--transition);
+  }
+
+  .mobile-menu a:hover {
+    color: var(--accent);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: calc(100svh - 60px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-xl) var(--space-md);
+    padding-top: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 60%, rgba(200,200,197,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver-dark);
+    margin-bottom: var(--space-md);
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 10vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: var(--space-md);
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--silver-deep);
+    max-width: 320px;
+    margin: 0 auto var(--space-lg);
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border: 1px solid var(--silver-mid);
+    padding: 14px 32px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    cursor: pointer;
+    background: transparent;
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+
+.hero-img {
+  margin-top: var(--space-xl);
+  width: 300%;
+  max-width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: var(--radius-lg);
+  animation: fadeUp 0.8s 0.4s ease both;
+  object-fit: cover;
+}
+
+  .hero-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: var(--radius-lg);
+    pointer-events: none;
+  }
+
+  .img-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--silver-dark);
+  }
+
+  /* .img-placeholder svg {
+    opacity: 0.4;
+  } */
+
+  .img-placeholder span {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: 0 var(--space-md);
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--silver-light);
+  }
+
+  .divider-mark {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--silver-mid);
+    user-select: none;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .section-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver-dark);
+    margin-bottom: var(--space-sm);
+  }
+
+  .section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: var(--space-md);
+  }
+
+  .section h2 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .section p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--silver-deep);
+    line-height: 1.85;
+    max-width: 520px;
+  }
+
+  /* ── ACERCA ── */
+  .acerca-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+
+  .acerca-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--silver-light);
+    border: 1px solid var(--silver-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-top: var(--space-md);
+  }
+
+  .stat {
+    background: var(--white);
+    padding: var(--space-md) var(--space-sm);
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--ink);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--silver-dark);
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* ── HISTORIA ── */
+  .historia {
+    background: var(--silver-lightest);
+  }
+
+  .historia-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+
+ .historia-img-wrap {
+  width: 100%;
+  max-width: 460px;      /* limita qué tan ancha se ve, ya que es vertical */
+  height: auto;           /* respeta la proporción real de tu foto */
+  border-radius: var(--radius-lg);
+  display: block;
+  margin: 0 auto;         /* la centra dentro de su columna */
+}
+
+  .historia-img-wrap::before {
+    content: 'foto del taller o proceso';
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--silver-dark);
+  }
+
+  /* ── COLECCIÓN ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: var(--space-lg);
+  }
+
+  .prod-card {
+    border: 1px solid var(--silver-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--white);
+    transition: border-color var(--transition), transform var(--transition);
+  }
+
+  .prod-card:hover {
+    border-color: var(--silver-mid);
+    transform: translateY(-2px);
+  }
+
+  .prod-card:active {
+    transform: scale(0.98);
+  }
+
+.card-img {
+  width: 100%;
+  height: 290px;
+  background: var(--silver-lightest);
+  border-bottom: 1px solid var(--silver-light);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.card-img img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform var(--transition);
+}
+
+.prod-card:hover .card-img img {
+  transform: scale(1.16);
+}
+
+  .card-info {
+    padding: 12px;
+  }
+
+  .card-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .card-material {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--silver-dark);
+  }
+
+  .card-cta {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .card-cta svg {
+    width: 10px;
+    height: 10px;
+    transition: transform var(--transition);
+  }
+
+  .prod-card:hover .card-cta svg {
+    transform: translateX(3px);
+  }
+
+  /* ── GALERÍA (marquee) ── */
+  .galeria {
+    overflow: hidden;
+  }
+
+  .galeria-track-wrapper {
+    overflow: hidden;
+    width: 100%;
+    margin-top: var(--space-lg);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .galeria-track {
+    display: flex;
+    width: max-content;
+    gap: var(--space-md);
+    animation: scroll-left 32s linear infinite;
+  }
+
+  .galeria-track:hover {
+    animation-play-state: paused;
+  }
+
+  .galeria-photo {
+    width: 220px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    flex-shrink: 0;
+    border: 1px solid var(--silver-light);
+  }
+
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── MODAL ── */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 28, 27, 0.6);
+    z-index: 200;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--white);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    width: 100%;
+    max-height: 90svh;
+    overflow-y: auto;
+    padding: var(--space-md);
+    animation: slideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .modal-handle {
+    width: 36px;
+    height: 4px;
+    background: var(--silver-light);
+    border-radius: 2px;
+    margin: 0 auto var(--space-md);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-md);
+  }
+
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--ink);
+  }
+
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--silver-light);
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--silver-deep);
+    font-size: 1rem;
+    transition: background var(--transition);
+    flex-shrink: 0;
+  }
+
+  .modal-close:hover {
+    background: var(--silver-lightest);
+  }
+
+  .modal-subtitle {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--silver-dark);
+    margin-bottom: var(--space-md);
+  }
+
+  .modal-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: var(--space-md);
+  }
+
+  .modal-photo {
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+    background: var(--silver-lightest);
+    border: 1px solid var(--silver-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--silver-dark);
+  }
+
+  .modal-photo.large {
+    grid-column: 1 / -1;
+    aspect-ratio: 3/2;
+  }
+
+  .modal-desc {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--silver-deep);
+    line-height: 1.8;
+    margin-bottom: var(--space-md);
+  }
+
+  .modal-btn {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-sm);
+    background: var(--ink);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+  }
+
+  .modal-btn:hover {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  /* ── CONTACTO ── */
+  .contacto {
+    background: var(--silver-lightest);
+  }
+
+  .form {
+    margin-top: var(--space-lg);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field label {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--silver-dark);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--silver-light);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--ink);
+    outline: none;
+    transition: border-color var(--transition);
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--silver-mid);
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--silver-mid);
+  }
+
+  .field textarea {
+    height: 120px;
+    resize: none;
+  }
+
+  .form-btn {
+    padding: 14px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-sm);
+    background: var(--ink);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+    margin-top: 4px;
+  }
+
+  .form-btn:hover {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: var(--space-lg) 0;
+  }
+
+  .form-success.show {
+    display: block;
+  }
+
+  .form-success-icon {
+    font-size: 2rem;
+    font-family: var(--font-display);
+    color: var(--accent);
+    margin-bottom: var(--space-sm);
+  }
+
+  .form-success p {
+    font-size: 0.88rem;
+    color: var(--silver-deep);
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+ /* ── FOOTER ── */
+footer {
+  /* background: var(--ink); */
+  background: #f4f4f4;
+  border-top: 1px solid var(--silver-light);
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.footer-copy {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--silver-dark);
+}
+
+.footer-legal {
+  font-size: 0.62rem;
+  line-height: 1.6;
+  color: var(--silver-mid);
+  max-width: 480px;
+  margin-top: 4px;
+}
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── TABLET (≥600px) ── */
+  @media (min-width: 600px) {
+    .form-row {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .cards-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .acerca-stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* ── DESKTOP (≥900px) ── */
+  @media (min-width: 900px) {
+    nav {
+      padding: 0 var(--space-xl);
+    }
+
+    .nav-links {
+      display: flex;
+    }
+
+    .nav-hamburger {
+      display: none;
+    }
+
+    .hero {
+      padding: var(--space-2xl) var(--space-xl);
+      padding-top: 3rem;
+      flex-direction: row;
+      text-align: left;
+      gap: var(--space-xl);
+      justify-content: center;
+    }
+
+    .hero > * {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 460px;
+    }
+
+    .hero h1 {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .hero-eyebrow {
+      animation: none;
+      opacity: 1;
+    }
+
+    .hero-subtitle {
+      animation: none;
+      opacity: 1;
+      max-width: 100%;
+      margin-left: 0;
+    }
+
+    .btn {
+      animation: none;
+      opacity: 1;
+    }
+
+    .hero-img {
+      flex: 0 0 320px;
+      max-width: 690px;
+      animation: none;
+      opacity: 1;
+      transform: none;
+      margin-top: 0;
+    }
+
+    .section {
+      padding: var(--space-2xl) var(--space-xl);
+    }
+
+    .acerca-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+    }
+
+    .historia-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+    }
+
+    .cards-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .galeria-photo {
+      width: 280px;
+      height: 340px;
+    }
+
+    .modal {
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      max-height: 85svh;
+    }
+
+    .modal-backdrop {
+      align-items: center;
+    }
+
+    footer {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: var(--space-lg) var(--space-xl);
+      text-align: left;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Joyeria Melesio Rodriguez.</a>
+  <ul class="nav-links">
+    <li><a href="#acerca">Acerca de</a></li>
+    <li><a href="#historia">Historia</a></li>
+    <li><a href="#coleccion">Colección</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menú principal">
+  <a href="#acerca" class="menu-link">Acerca de</a>
+  <a href="#historia" class="menu-link">Historia</a>
+  <a href="#coleccion" class="menu-link">Colección</a>
+  <a href="#contacto" class="menu-link">Contacto</a>
+</div>
+ 
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Joyería AAArtesanal · Plata Ley .950</p>
+    <h1>Piezas únicas<br> <em>elaboradas</em> a mano</h1>
+    <!-- <p class="hero-subtitle">Cada pieza diseñada a mano, pensada para durar. Diseños Originales de Margot de Taxco.</p> -->
+    <a href="#coleccion" class="btn">Ver colección</a>
+  </div>
+  <!-- <div class="hero-img" aria-hidden="true"> -->
+  <img class="hero-img" src="./imagenes/Portada/1.jpeg" alt="Joya principal">
+    <div class="img-placeholder">
+      <!-- <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"> -->
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="4"/>
+      </svg>
+      <!-- <span>foto principal</span> -->
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true">
+  <div class="divider-line"></div>
+  <div class="divider-mark">✦</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ACERCA -->
+<section class="section reveal" id="acerca">
+  <div class="acerca-grid">
+    <div>
+      <p class="section-tag">Acerca de</p>
+      <h2>Quiénes <em>somos</em></h2>
+      <p>Somos un taller de platería familiar en Taxco de Alarcón, Guerrero — la cuna de la plata en México. Cada pieza se trabaja a mano con técnicas tradicionales, sin maquinaria, bajo la línea de diseño Margot de Taxco: joyería rústica, de líneas grandes y acabado espectacular. Nada sale de nuestro taller sin pasar por las manos de nuestro maestro platero.</p>
+    </div>
+    <div>
+      <div class="acerca-stats">
+        <div class="stat">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Plata Ley .950</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">A mano</span>
+          <span class="stat-label">Cada pieza</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">+27</span>
+          <span class="stat-label">Años de Experiencia</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">Taxco</span>
+          <span class="stat-label">Garantía</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true">
+  <div class="divider-line"></div>
+  <div class="divider-mark">✦</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- GALERÍA -->
+<section class="section galeria reveal" id="galeria">
+  <p class="section-tag">Galería</p>
+  <h2>Nuestras<em>Piezas</em></h2>
+  <p>Un poco de nuestras piezas terminadas — testigos silenciosos de horas de martillo, lima y paciencia.</p>
+
+  <div class="galeria-track-wrapper">
+    <div class="galeria-track">
+      <!-- Fotos originales: reemplaza estas rutas por las tuyas -->
+      <img src="./imagenes/pasarela/1.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/2.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/3.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/4.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/5.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/6.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/7.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/8.jpg" alt="Foto del taller 1" class="galeria-photo">
+      
+
+      <!-- Duplicado EXACTO para que el loop no se corte (no lo edites) -->
+       <img src="./imagenes/pasarela/1.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/2.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/3.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/4.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/5.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/6.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/7.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/8.jpg" alt="Foto del taller 1" class="galeria-photo">
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true">
+  <div class="divider-line"></div>
+  <div class="divider-mark">✦</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- HISTORIA -->
+<section class="section historia reveal" id="historia">
+  <div class="historia-inner">
+   
+    <img class="historia-img-wrap" src="./imagenes/personas/papayyo.jpg" alt="FOTO DEL SR MELESIO RODRIGUEZ">
+    <div>
+      <p class="section-tag">Historia</p>
+      <h2>Nuestra <em>historia</em></h2>
+      <p>Todo comenzó cuando yo era joven y mi papá —ese señor sonriente, enojon y tan trabajador de la foto— me enseñó este bonito oficio. Él empezó mucho antes que yo, en el taller <strong>"Las Delicias" </strong> de la diseñadora <strong>Margot de Taxco </strong>  (puedes conocer más sobre ella <a href="URL_AQUI">aquí</a>).Mi padre Llegó a Taxco en 1940 desde Apizaco, Tlaxcala, siendo apenas un joven, y comenzó como velador los 16 años. Con el tiempo se convirtió en uno de los principales maestros del taller —lo que hoy sería La mano derecha del taller, formando a los demás plateros—. Su historia da para mucho más de lo podria escribir en un parrafo asi que te dejo la historia completa por  <a href="URL_AQUI"> aqui</a>.</p>
+      <br>
+      <p>Mi padre me enseñó las técnicas de antes, las mismas con las que trabajó junto a Margot. Con el tiempo fuimos perfeccionando los diseños, porque antes no se contaba con las herramientas a la medida para un terminado tan detallado como el de hoy —aunque la esencia se mantiene: cada pieza sigue siendo cortada, calada y terminada una por una. Pocos conocen el origen real de estos diseños, pero a la gente —sobre todo a las nuevas generaciones— les sigue enamorando su forma tan particular y su acabado inconfundible. Soy <strong>Emilio Melesio Rodríguez Copado </strong>tengo 42 años, hijo del <strong>Sr. Melesio Rodríguez (1932- 2020) </strong> , maestro artesano joyero de toda la vida, y hoy continúo su legado y el de Margot. Esto es un poco de mi trabajo, espero que te guste.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true">
+  <div class="divider-line"></div>
+  <div class="divider-mark">✦</div>
+  <div class="divider-line"></div>
+</div>
+
+
+<!-- COLECCIÓN -->
+<section class="section reveal" id="coleccion">
+  <p class="section-tag">Colección</p>
+  <h2>Nuestra <em>mercancía</em></h2>
+  <div class="cards-grid">
+
+    <article class="prod-card" data-name="Brazalete de Greca Unisex" data-material="Plata Ley .925" data-desc="Anillo en plata 925 con acabado pulido. Diseño minimalista inspirado en las fases de la luna. Disponible en tallas 5 al 10. Cada pieza está hecha y terminada a mano." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto del Anillo Luna">
+        <img src="./imagenes/Catalago/1/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Brazalete de Greca Unisex con acabado en Oxido</div>
+        <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
+    <article class="prod-card" data-name="Aretes Geometría" data-material="Plata 925" data-desc="Aretes minimalistas con forma geométrica limpia. Plata 925 con acabado antialérgico. Ligeros y perfectos para uso diario o eventos especiales." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Geometría">
+        <img src="./imagenes/Catalago/2/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Juego de Hojas Verdes con esmalte</div>
+        <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
+    <article class="prod-card" data-name="Pulsera Mínima" data-material="Plata 925" data-desc="Pulsera delgada de plata con broche ajustable. Elegante y discreta. Perfecta para usarla sola o combinarla con otras piezas de la colección." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Pulsera Mínima">
+        <img src="./imagenes/Catalago/3/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Juego #5436</div>
+        <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
+    <article class="prod-card" data-name="Collar Trace" data-material="Plata 925" data-desc="Collar fino de cadena en plata 925 con colgante geométrico. Longitud ajustable. Una pieza versátil que va con cualquier estilo." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Collar Trace">
+        <img src="./imagenes/Catalago/4/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Juego de Hojas #4564</div>
+        <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
+    <article class="prod-card" data-name="Anillo Banda" data-material="Plata 925" data-desc="Banda lisa de plata 925 con acabado mate. Ancho 3mm. Ideal como alianza o como parte de un stack. Disponible en todas las tallas." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Anillo Banda">
+        <img src="./imagenes/Catalago/5/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Juego de Pajaros #5676</div>
+       <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
+    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
+        <img src="./imagenes/Catalago/6/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Juego de Plata #1232</div>
+        <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
+    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
+        <img src="./imagenes/Catalago/7/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Collar de Vibora con detalles en esmalte color negro</div>
+        <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
+    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
+        <img src="./imagenes/Catalago/8/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Brazalete Calado #4453</div>
+        <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
+    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
+        <img src="./imagenes/Catalago/9/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Juego de hojas con piedra preciosa </div>
+        <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
+    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
+        <img src="./imagenes/Catalago/10/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Juego #1212 con acacado en oxido </div>
+        <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
+    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
+        <img src="./imagenes/Catalago/11/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Juego de hojas con esmalte azul </div>
+        <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
+    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
+        <img src="./imagenes/Catalago/12/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Brazalete de Grecas calado con terminacion en oxidado
+        </div>
+        <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+  <div class="modal" id="modal">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-header">
+      <h3 class="modal-title" id="modal-title-text">Producto</h3>
+      <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">✕</button>
+    </div>
+    <p class="modal-subtitle" id="modal-material">Plata 925</p>
+    <div class="modal-photos">
+      <div class="modal-photo large">foto principal</div>
+      <div class="modal-photo">foto 2</div>
+      <div class="modal-photo">foto 3</div>
+    </div>
+    <p class="modal-desc" id="modal-desc"></p>
+    <button class="modal-btn" onclick="closeModal()">Preguntar sobre esta pieza</button>
+  </div>
+</div>
+
+<div class="divider" aria-hidden="true">
+  <div class="divider-line"></div>
+  <div class="divider-mark">✦</div>
+  <div class="divider-line"></div>
+</div>
+
+
+
+<!-- CONTACTO -->
+<section class="section contacto reveal" id="contacto">
+  <p class="section-tag">Contacto</p>
+  <h2>Hablemos <em>hoy</em></h2>
+  <p>¿Tienes alguna pregunta sobre una pieza o quieres hacer un pedido personalizado? Escríbenos.</p>
+
+  <form class="form" id="contact-form" novalidate>
+    <div class="form-row">
+      <div class="field">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="given-name" required>
+      </div>
+      <div class="field">
+        <label for="correo">Correo</label>
+        <input type="email" id="correo" name="correo" placeholder="tu@correo.com" autocomplete="email" required>
+      </div>
+    </div>
+    <div class="field">
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" name="mensaje" placeholder="¿En qué te podemos ayudar?" required></textarea>
+    </div>
+    <button type="submit" class="form-btn">Enviar mensaje</button>
+  </form>
+
+  <div class="form-success" id="form-success" aria-live="polite">
+    <div class="form-success-icon">✦</div>
+    <p>¡Gracias por escribirnos!<br>Te respondemos pronto.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">Joyería Melesio Rodríguez.</div>
+    <div class="footer-copy">© 2026 · Hecho con amor en México</div>
+  </div>
+  <p class="footer-legal">
+    Todas las fotografías y el contenido de este sitio son originales y propiedad de Joyería Melesio Rodríguez. Queda prohibida su reproducción total o parcial sin autorización previa; su uso no autorizado podrá derivar en las acciones legales correspondientes.
+  </p>
+</footer>
+
+<script>
+  /* ── HAMBURGER ── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  document.querySelectorAll('.menu-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ── MODAL ── */
+  const backdrop = document.getElementById('modal-backdrop');
+
+  function openModal(card) {
+    document.getElementById('modal-title-text').textContent = card.dataset.name;
+    document.getElementById('modal-material').textContent = card.dataset.material;
+    document.getElementById('modal-desc').textContent = card.dataset.desc;
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  /* ── FORMULARIO ── */
+  document.getElementById('contact-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const nombre = form.nombre.value.trim();
+    const correo = form.correo.value.trim();
+    const mensaje = form.mensaje.value.trim();
+
+    if (!nombre || !correo || !mensaje) {
+      const first = Array.from(form.querySelectorAll('[required]')).find(f => !f.value.trim());
+      if (first) first.focus();
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(correo)) {
+      form.correo.focus();
+      return;
+    }
+
+    form.style.display = 'none';
+    document.getElementById('form-success').classList.add('show');
+  });
+
+  /* ── SCROLL REVEAL ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

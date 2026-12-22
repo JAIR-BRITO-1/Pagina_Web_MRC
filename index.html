@@ -331,7 +331,7 @@
   }
 
   .section p {
-    font-size: 0.9rem;
+    font-size: 1.1rem;
     font-weight: 300;
     color: var(--silver-deep);
     line-height: 1.85;
@@ -381,6 +381,14 @@
   }
 
   /* ── HISTORIA ── */
+  #acerca {
+    background: var(--silver-lightest);
+  }
+
+  #melesio {
+    background: var(--silver-lightest);
+  }
+
   .historia {
     background: var(--silver-lightest);
   }
@@ -437,7 +445,7 @@
 
 .card-img {
   width: 100%;
-  height: 380px;
+  height: 290px;
   background: var(--silver-lightest);
   border-bottom: 1px solid var(--silver-light);
   overflow: hidden;
@@ -671,116 +679,206 @@
 
   /* ── CONTACTO ── */
   .contacto {
+    background: var(--white);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: var(--space-lg);
+    max-width: 560px;
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border: 1px solid var(--silver-light);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    text-decoration: none;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+
+  .contact-card:hover {
+    border-color: var(--silver-mid);
+    transform: translateY(-2px);
+  }
+
+  .contact-card:active {
+    transform: scale(0.98);
+  }
+
+  .contact-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: var(--silver-lightest);
   }
 
-  .form {
-    margin-top: var(--space-lg);
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .contact-icon svg {
+    width: 22px;
+    height: 22px;
   }
 
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .contact-card.whatsapp .contact-icon {
+    color: #25D366;
+    background: rgba(37, 211, 102, 0.1);
   }
 
-  .field {
+  .contact-card.phone .contact-icon {
+    color: var(--accent);
+    background: rgba(155, 142, 126, 0.14);
+  }
+
+  .contact-card.facebook .contact-icon {
+    color: #1877F2;
+    background: rgba(24, 119, 242, 0.1);
+  }
+
+  .contact-text {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 2px;
   }
 
-  .field label {
-    font-size: 0.65rem;
+  .contact-label {
+    font-size: 0.62rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--silver-dark);
   }
 
-  .field input,
-  .field textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid var(--silver-light);
-    border-radius: var(--radius-sm);
-    background: var(--white);
+  .contact-value {
     font-family: var(--font-body);
-    font-size: 0.88rem;
-    font-weight: 300;
+    font-size: 1.15rem;
+    font-weight: 400;
     color: var(--ink);
-    outline: none;
-    transition: border-color var(--transition);
-    appearance: none;
-    -webkit-appearance: none;
   }
 
-  .field input:focus,
-  .field textarea:focus {
-    border-color: var(--silver-mid);
-  }
-
-  .field input::placeholder,
-  .field textarea::placeholder {
+  .contact-arrow {
+    margin-left: auto;
     color: var(--silver-mid);
+    transition: transform var(--transition);
+    flex-shrink: 0;
   }
 
-  .field textarea {
-    height: 120px;
-    resize: none;
-  }
-
-  .form-btn {
-    padding: 14px;
-    border: 1px solid var(--ink);
-    border-radius: var(--radius-sm);
-    background: var(--ink);
-    color: var(--white);
-    font-family: var(--font-body);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background var(--transition), color var(--transition);
-    margin-top: 4px;
-  }
-
-  .form-btn:hover {
-    background: transparent;
-    color: var(--ink);
-  }
-
-  .form-success {
-    display: none;
-    text-align: center;
-    padding: var(--space-lg) 0;
-  }
-
-  .form-success.show {
-    display: block;
-  }
-
-  .form-success-icon {
-    font-size: 2rem;
-    font-family: var(--font-display);
+  .contact-card:hover .contact-arrow {
+    transform: translateX(3px);
     color: var(--accent);
-    margin-bottom: var(--space-sm);
   }
 
-  .form-success p {
-    font-size: 0.88rem;
-    color: var(--silver-deep);
-    font-weight: 300;
+  /* ── MELESIO (reconocimiento) ── */
+  .melesio-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+
+  .melesio-gallery {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--silver-light);
+  }
+
+  .melesio-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .melesio-slide.active {
+    opacity: 1;
+  }
+
+  .melesio-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(254, 254, 253, 0.85);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+    z-index: 2;
+  }
+
+  .melesio-arrow:hover {
+    background: var(--white);
+  }
+
+  .melesio-arrow.prev {
+    left: 10px;
+  }
+
+  .melesio-arrow.next {
+    right: 10px;
+  }
+
+  .melesio-arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .melesio-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: var(--space-sm);
+  }
+
+  .melesio-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--silver-mid);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+  }
+
+  .melesio-dot.active {
+    background: var(--ink);
+    transform: scale(1.3);
+  }
+
+  .inline-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--transition);
+  }
+
+  .inline-link:hover {
+    color: var(--ink);
   }
 
   /* ── FOOTER ── */
- /* ── FOOTER ── */
+
 footer {
-  /* background: var(--ink); */
-  background: #f4f4f4;
+  background: var(--silver-lightest); 
+  color: var(--ink);
   border-top: 1px solid var(--silver-light);
   padding: var(--space-lg) var(--space-md);
   display: flex;
@@ -844,8 +942,19 @@ footer {
 
   /* ── TABLET (≥600px) ── */
   @media (min-width: 600px) {
-    .form-row {
-      grid-template-columns: 1fr 1fr;
+    .contact-grid {
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 100%;
+    }
+
+    .contact-card {
+      flex-direction: column;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .contact-arrow {
+      display: none;
     }
 
     .cards-grid {
@@ -937,6 +1046,11 @@ footer {
       gap: var(--space-xl);
     }
 
+    .melesio-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+    }
+
     .cards-grid {
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
@@ -995,7 +1109,7 @@ footer {
 <!-- HERO -->
 <section class="hero">
   <div class="hero-content">
-    <p class="hero-eyebrow">Joyería AAArtesanal · Plata Ley .950</p>
+    <p class="hero-eyebrow">Joyería AArtesanal · Plata Ley .950</p>
     <h1>Piezas únicas<br> <em>elaboradas</em> a mano</h1>
     <!-- <p class="hero-subtitle">Cada pieza diseñada a mano, pensada para durar. Diseños Originales de Margot de Taxco.</p> -->
     <a href="#coleccion" class="btn">Ver colección</a>
@@ -1101,7 +1215,7 @@ footer {
     <div>
       <p class="section-tag">Historia</p>
       <h2>Nuestra <em>historia</em></h2>
-      <p>Todo comenzó cuando yo era joven y mi papá —el señor de la foto— me enseñó este bonito oficio. Él empezó mucho antes que yo, en el taller <strong>"Las Delicias" </strong> de la diseñadora <strong>Margot de Taxco </strong>  (puedes conocer más sobre ella <a href="URL_AQUI">aquí</a>).Mi padre Llegó a Taxco en 1940 desde Apizaco, Tlaxcala, siendo apenas un joven, y comenzó como velador los 16 años. Con el tiempo se convirtió en uno de los principales maestros del taller —lo que hoy sería La mano derecha del taller, formando a los demás plateros—. Su historia da para mucho más de lo podria escribir en un parrafo asi que te dejo la historia completa por  <a href="URL_AQUI"> aqui</a>.</p>
+      <p>Todo comenzó cuando yo era joven y mi papá —ese señor sonriente, enojon y tan trabajador de la foto— me enseñó este bonito oficio. Él empezó mucho antes que yo, en el taller <strong>"Las Delicias" </strong> de la diseñadora <strong>Margot de Taxco </strong>  (puedes conocer más sobre ella <a href="https://www.wilsonsestatejewelry.com/pages/margot-de-taxco">aquí</a>).Mi padre Llegó a Taxco en 1940 desde Apizaco, Tlaxcala, siendo apenas un joven, y comenzó como velador los 16 años. Con el tiempo se convirtió en uno de los principales maestros del taller —lo que hoy sería La mano derecha del taller, formando a los demás plateros—. Su historia da para mucho más de lo podria escribir en un parrafo asi que te dejo la historia completa por aqui</p>
       <br>
       <p>Mi padre me enseñó las técnicas de antes, las mismas con las que trabajó junto a Margot. Con el tiempo fuimos perfeccionando los diseños, porque antes no se contaba con las herramientas a la medida para un terminado tan detallado como el de hoy —aunque la esencia se mantiene: cada pieza sigue siendo cortada, calada y terminada una por una. Pocos conocen el origen real de estos diseños, pero a la gente —sobre todo a las nuevas generaciones— les sigue enamorando su forma tan particular y su acabado inconfundible. Soy <strong>Emilio Melesio Rodríguez Copado </strong>tengo 42 años, hijo del <strong>Sr. Melesio Rodríguez (1932- 2020) </strong> , maestro artesano joyero de toda la vida, y hoy continúo su legado y el de Margot. Esto es un poco de mi trabajo, espero que te guste.</p>
     </div>
@@ -1181,7 +1295,7 @@ footer {
         <img src="./imagenes/Catalago/6/1.jpg" alt="Anillo Luna">
       </div>
       <div class="card-info">
-        <div class="card-name">Juego de Plata #</div>
+        <div class="card-name">Juego de Plata #1232</div>
         <div class="card-material">Plata Ley 950</div>
         <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
       </div>
@@ -1220,6 +1334,40 @@ footer {
       </div>
     </article>
 
+    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
+        <img src="./imagenes/Catalago/10/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Juego #1212 con acacado en oxido </div>
+        <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
+    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
+        <img src="./imagenes/Catalago/11/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Juego de hojas con esmalte azul </div>
+        <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
+    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
+      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
+        <img src="./imagenes/Catalago/12/1.jpg" alt="Anillo Luna">
+      </div>
+      <div class="card-info">
+        <div class="card-name">Brazalete de Grecas calado con terminacion en oxidado
+        </div>
+        <div class="card-material">Plata Ley 950</div>
+        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+      </div>
+    </article>
+
   </div>
 </section>
 
@@ -1249,36 +1397,100 @@ footer {
 </div>
 
 
+<!-- MELESIO RODRÍGUEZ (reconocimiento) -->
+<section class="section melesio reveal" id="melesio">
+  <div class="melesio-inner">
+
+    <div>
+      <div class="melesio-gallery" id="melesio-gallery">
+        <img src="./imagenes/seccion-melesio-sr/1.jpg" alt="Sr. Melesio Rodríguez, maestro artesano" class="melesio-slide active">
+        <img src="./imagenes/seccion-melesio-sr/2.jpg" alt="Sr. Melesio Rodríguez en el taller" class="melesio-slide">
+        <img src="./imagenes/Melesio/3.jpg" alt="Sr. Melesio Rodríguez trabajando la plata" class="melesio-slide">
+        <img src="./imagenes/Melesio/4.jpg" alt="Sr. Melesio Rodríguez, reconocimiento" class="melesio-slide">
+
+        <button class="melesio-arrow prev" id="melesio-prev" aria-label="Foto anterior">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg>
+        </button>
+        <button class="melesio-arrow next" id="melesio-next" aria-label="Foto siguiente">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg>
+        </button>
+      </div>
+      <div class="melesio-dots" id="melesio-dots">
+        <button class="melesio-dot active" aria-label="Ver foto 1"></button>
+        <button class="melesio-dot" aria-label="Ver foto 2"></button>
+        <button class="melesio-dot" aria-label="Ver foto 3"></button>
+        <button class="melesio-dot" aria-label="Ver foto 4"></button>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-tag">Reconocimiento</p>
+      <h2>El maestro <em>Melesio Rodríguez</em></h2>
+      <p>La trayectoria del Sr. Melesio Rodríguez ha sido documentada más allá de 
+        nuestro propio taller. Su técnica y su paso por el legado de Margot de
+         Taxco aparecen mencionados en diferentes artículos y videos, puedes ver un documental donde narra su historia en el siguiente video(<a href="https://www.youtube.com/watch?v=bD3v6eDIi0w" target="_blank" rel="noopener" class="inline-link">click aqui</a>)
+      <br>
+      <p>Su historia forma parte de la memoria viva del oficio en Guerrero, y sigue siendo referencia para quienes buscan entender el verdadero trabajo artesanal detrás de la plata mexicana.</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true">
+  <div class="divider-line"></div>
+  <div class="divider-mark">✦</div>
+  <div class="divider-line"></div>
+</div>
 
 <!-- CONTACTO -->
 <section class="section contacto reveal" id="contacto">
   <p class="section-tag">Contacto</p>
   <h2>Hablemos <em>hoy</em></h2>
-  <p>¿Tienes alguna pregunta sobre una pieza o quieres hacer un pedido personalizado? Escríbenos.</p>
+  <p>¿Tienes, alguna pregunta sobre una pieza o quieres hacer un pedido personalizado? Escríbenos directo.</p>
 
-  <form class="form" id="contact-form" novalidate>
-    <div class="form-row">
-      <div class="field">
-        <label for="nombre">Nombre</label>
-        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="given-name" required>
-      </div>
-      <div class="field">
-        <label for="correo">Correo</label>
-        <input type="email" id="correo" name="correo" placeholder="tu@correo.com" autocomplete="email" required>
-      </div>
-    </div>
-    <div class="field">
-      <label for="mensaje">Mensaje</label>
-      <textarea id="mensaje" name="mensaje" placeholder="¿En qué te podemos ayudar?" required></textarea>
-    </div>
-    <button type="submit" class="form-btn">Enviar mensaje</button>
-  </form>
+  <div class="contact-grid">
 
-  <div class="form-success" id="form-success" aria-live="polite">
-    <div class="form-success-icon">✦</div>
-    <p>¡Gracias por escribirnos!<br>Te respondemos pronto.</p>
+    <a href="https://wa.me/527621118003" target="_blank" rel="noopener" class="contact-card whatsapp">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.25-4.36c0-4.53 3.69-8.22 8.24-8.22 2.2 0 4.27.86 5.82 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.53-3.7 8.21-8.24 8.21zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.15.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.66-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.4 1.4.51.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+      </div>
+      <div class="contact-text">
+        <span class="contact-label">WhatsApp</span>
+        <span class="contact-value">+52 111 80 03</span>
+      </div>
+      <svg class="contact-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
+    </a>
+
+    <a href="tel:+52XXXXXXXXXX" class="contact-card phone">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <div class="contact-text">
+        <span class="contact-label">Teléfono Secundario</span>
+        <span class="contact-value">+52 155 45 20</span>
+      </div>
+      <svg class="contact-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
+    </a>
+
+    <a href="https://www.facebook.com/profile.php?id=100063577506868" target="_blank" rel="noopener" class="contact-card facebook">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg>
+      </div>
+      <div class="contact-text">
+        <span class="contact-label">Facebook</span>
+        <span class="contact-value">Síguenos</span>
+      </div>
+      <svg class="contact-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
+    </a>
+
   </div>
 </section>
+
+<!-- <div class="divider" aria-hidden="true">
+  <div class="divider-line"></div>
+  <div class="divider-mark">✦</div>
+  <div class="divider-line"></div>
+</div> -->
 
 <!-- FOOTER -->
 <footer>
@@ -1336,28 +1548,29 @@ footer {
     if (e.key === 'Escape') closeModal();
   });
 
-  /* ── FORMULARIO ── */
-  document.getElementById('contact-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const form = e.target;
-    const nombre = form.nombre.value.trim();
-    const correo = form.correo.value.trim();
-    const mensaje = form.mensaje.value.trim();
+  /* ── GALERÍA MELESIO (flechas + dots) ── */
+  const melesioSlides = document.querySelectorAll('#melesio-gallery .melesio-slide');
+  const melesioDots = document.querySelectorAll('#melesio-dots .melesio-dot');
+  let melesioIndex = 0;
 
-    if (!nombre || !correo || !mensaje) {
-      const first = Array.from(form.querySelectorAll('[required]')).find(f => !f.value.trim());
-      if (first) first.focus();
-      return;
-    }
+  function goToMelesioSlide(i) {
+    melesioSlides[melesioIndex].classList.remove('active');
+    melesioDots[melesioIndex].classList.remove('active');
+    melesioIndex = (i + melesioSlides.length) % melesioSlides.length;
+    melesioSlides[melesioIndex].classList.add('active');
+    melesioDots[melesioIndex].classList.add('active');
+  }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(correo)) {
-      form.correo.focus();
-      return;
-    }
+  melesioDots.forEach((dot, i) => {
+    dot.addEventListener('click', () => goToMelesioSlide(i));
+  });
 
-    form.style.display = 'none';
-    document.getElementById('form-success').classList.add('show');
+  document.getElementById('melesio-prev').addEventListener('click', () => {
+    goToMelesioSlide(melesioIndex - 1);
+  });
+
+  document.getElementById('melesio-next').addEventListener('click', () => {
+    goToMelesioSlide(melesioIndex + 1);
   });
 
   /* ── SCROLL REVEAL ── */
