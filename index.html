@@ -3,7 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Plata & Co. — Joyería Artesanal</title>
+<title>Joyería Melesio Rodriguez</title>
+<meta name="description" content="Taller familiar de platería en Taxco, Guerrero. Joyería artesanal en plata ley .950 hecha a mano, con la línea de diseño de Margot de Taxco.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1C1B'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23F7F7F6'%3EMR%3C/text%3E%3C/svg%3E">
+
+<!-- Vista previa al compartir en Facebook / WhatsApp.
+     Si publicas la página en otra dirección (por ejemplo un dominio propio), cambia https://jair-brito-1.github.io/Pagina_Web_MRC/ por la nueva. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Joyería Melesio Rodríguez">
+<meta property="og:title" content="Joyería Melesio Rodríguez · Plata artesanal de Taxco">
+<meta property="og:description" content="Taller familiar de platería en Taxco, Guerrero. Joyería artesanal en plata ley .950 hecha a mano, con la línea de diseño de Margot de Taxco.">
+<meta property="og:url" content="https://jair-brito-1.github.io/Pagina_Web_MRC/">
+<meta property="og:image" content="https://jair-brito-1.github.io/Pagina_Web_MRC/imagenes/Portada/1.jpeg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -426,49 +439,59 @@
   }
 
   .prod-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--silver-light);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    cursor: pointer;
     background: var(--white);
     transition: border-color var(--transition), transform var(--transition);
   }
 
-  .prod-card:hover {
+  .prod-card:hover,
+  .prod-card:focus-within {
     border-color: var(--silver-mid);
-    transform: translateY(-2px);
   }
 
   .prod-card:active {
     transform: scale(0.98);
   }
 
-.card-img {
-  width: 100%;
-  height: 290px;
-  background: var(--silver-lightest);
-  border-bottom: 1px solid var(--silver-light);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
+  .card-img {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--silver-lightest);
+    border-bottom: 1px solid var(--silver-light);
+    overflow: hidden;
+  }
 
-.card-img img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  transition: transform var(--transition);
-}
+  .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform var(--transition);
+  }
 
-.prod-card:hover .card-img img {
-  transform: scale(1.16);
-}
+  /* Etiqueta "3 fotos" (la agrega el JS cuando hay más de una foto) */
+  .card-count {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(254, 254, 253, 0.9);
+    border: 1px solid var(--silver-light);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--silver-deep);
+  }
 
   .card-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     padding: 12px;
   }
 
@@ -476,12 +499,19 @@
     font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 400;
+    line-height: 1.3;
     color: var(--ink);
-    margin-bottom: 2px;
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
-  .card-material {
+  /* .prod-card delante para ganarle a la regla general ".section p" */
+  .prod-card .card-material {
     font-size: 0.65rem;
+    line-height: 1.5;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--silver-dark);
@@ -491,11 +521,33 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    margin-top: 8px;
+    margin-top: auto;
+    padding: 8px 0 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: var(--font-body);
     font-size: 0.68rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--accent);
+  }
+
+  /* El área clicable del botón cubre toda la tarjeta */
+  .card-cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .card-cta:focus-visible {
+    outline: none;
+  }
+
+  .card-cta:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
   }
 
   .card-cta svg {
@@ -504,8 +556,19 @@
     transition: transform var(--transition);
   }
 
-  .prod-card:hover .card-cta svg {
-    transform: translateX(3px);
+  /* Efectos hover solo en dispositivos con mouse (evita que se "peguen" en celular) */
+  @media (hover: hover) {
+    .prod-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .prod-card:hover .card-img img {
+      transform: scale(1.06);
+    }
+
+    .prod-card:hover .card-cta svg {
+      transform: translateX(3px);
+    }
   }
 
   /* ── GALERÍA (marquee) ── */
@@ -622,30 +685,109 @@
     margin-bottom: var(--space-md);
   }
 
-  .modal-photos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+  .modal-gallery {
     margin-bottom: var(--space-md);
   }
 
-  .modal-photo {
+  .modal-main {
+    position: relative;
+    width: 100%;
     aspect-ratio: 1;
+    max-height: 55svh;
     border-radius: var(--radius-md);
     background: var(--silver-lightest);
     border: 1px solid var(--silver-light);
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  .modal-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--silver-light);
+    border-radius: 50%;
+    background: rgba(254, 254, 253, 0.9);
+    color: var(--ink);
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.6rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--silver-dark);
+    transition: background var(--transition);
   }
 
-  .modal-photo.large {
-    grid-column: 1 / -1;
-    aspect-ratio: 3/2;
+  .modal-nav:hover {
+    background: var(--white);
+  }
+
+  .modal-nav svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .modal-nav.prev { left: 8px; }
+  .modal-nav.next { right: 8px; }
+
+  .modal-counter {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(28, 28, 27, 0.6);
+    color: var(--white);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+  }
+
+  .modal-thumbs {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .modal-thumb {
+    flex: 0 0 64px;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid var(--silver-light);
+    border-radius: var(--radius-sm);
+    background: var(--silver-lightest);
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity var(--transition), border-color var(--transition);
+  }
+
+  .modal-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .modal-thumb:hover,
+  .modal-thumb[aria-current="true"] {
+    opacity: 1;
+  }
+
+  .modal-thumb[aria-current="true"] {
+    border-color: var(--ink);
+  }
+
+  .modal-nav[hidden],
+  .modal-counter[hidden],
+  .modal-thumbs[hidden] {
+    display: none;
   }
 
   .modal-desc {
@@ -657,7 +799,10 @@
   }
 
   .modal-btn {
+    display: block;
     width: 100%;
+    text-align: center;
+    text-decoration: none;
     padding: 14px;
     border: 1px solid var(--ink);
     border-radius: var(--radius-sm);
@@ -1084,7 +1229,7 @@ footer {
 
 <!-- NAV -->
 <nav>
-  <a class="nav-logo" href="#">Joyeria Melesio Rodriguez.</a>
+  <a class="nav-logo" href="#">Joyería Melesio Rodríguez.</a>
   <ul class="nav-links">
     <li><a href="#acerca">Acerca de</a></li>
     <li><a href="#historia">Historia</a></li>
@@ -1109,21 +1254,11 @@ footer {
 <!-- HERO -->
 <section class="hero">
   <div class="hero-content">
-    <p class="hero-eyebrow">Joyería AArtesanal · Plata Ley .950</p>
+    <p class="hero-eyebrow">Joyería Artesanal · Plata Ley .950</p>
     <h1>Piezas únicas<br> <em>elaboradas</em> a mano</h1>
-    <!-- <p class="hero-subtitle">Cada pieza diseñada a mano, pensada para durar. Diseños Originales de Margot de Taxco.</p> -->
     <a href="#coleccion" class="btn">Ver colección</a>
   </div>
-  <!-- <div class="hero-img" aria-hidden="true"> -->
-  <img class="hero-img" src="./imagenes/Portada/1.jpeg" alt="Joya principal">
-    <div class="img-placeholder">
-      <!-- <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"> -->
-        <circle cx="12" cy="12" r="9"/>
-        <circle cx="12" cy="12" r="4"/>
-      </svg>
-      <!-- <span>foto principal</span> -->
-    </div>
-  </div>
+  <img class="hero-img" src="./imagenes/Portada/1.jpeg" alt="Pulsera de plata con incrustaciones de abulón y aretes a juego">
 </section>
 
 <div class="divider" aria-hidden="true">
@@ -1172,31 +1307,31 @@ footer {
 <!-- GALERÍA -->
 <section class="section galeria reveal" id="galeria">
   <p class="section-tag">Galería</p>
-  <h2>Nuestras<em>Piezas</em></h2>
+  <h2>Nuestras <em>piezas</em></h2>
   <p>Un poco de nuestras piezas terminadas — testigos silenciosos de horas de martillo, lima y paciencia.</p>
 
   <div class="galeria-track-wrapper">
     <div class="galeria-track">
       <!-- Fotos originales: reemplaza estas rutas por las tuyas -->
-      <img src="./imagenes/pasarela/1.jpg" alt="Foto del taller 1" class="galeria-photo">
-      <img src="./imagenes/pasarela/2.jpg" alt="Foto del taller 1" class="galeria-photo">
-      <img src="./imagenes/pasarela/3.jpg" alt="Foto del taller 1" class="galeria-photo">
-      <img src="./imagenes/pasarela/4.jpg" alt="Foto del taller 1" class="galeria-photo">
-      <img src="./imagenes/pasarela/5.jpg" alt="Foto del taller 1" class="galeria-photo">
-      <img src="./imagenes/pasarela/6.jpg" alt="Foto del taller 1" class="galeria-photo">
-      <img src="./imagenes/pasarela/7.jpg" alt="Foto del taller 1" class="galeria-photo">
-      <img src="./imagenes/pasarela/8.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/1.jpg" alt="Juego de collar, pulsera y aretes de plata con motivo de alas" class="galeria-photo">
+      <img src="./imagenes/pasarela/2.jpg" alt="Brazalete de plata con grecas y acabado oxidado" class="galeria-photo">
+      <img src="./imagenes/pasarela/3.jpg" alt="Brazalete de plata en forma de serpiente con esmalte azul y rojo" class="galeria-photo">
+      <img src="./imagenes/pasarela/4.jpg" alt="Collar y pulsera de plata con eslabones de diseño geométrico" class="galeria-photo">
+      <img src="./imagenes/pasarela/5.jpg" alt="Collar de plata con hojas y piedra azul al centro, con aretes a juego" class="galeria-photo">
+      <img src="./imagenes/pasarela/6.jpg" alt="Juego de collar, pulsera y aretes de plata con flores" class="galeria-photo">
+      <img src="./imagenes/pasarela/7.jpg" alt="Juego de collar, pulsera y aretes de plata con hojas en esmalte turquesa" class="galeria-photo">
+      <img src="./imagenes/pasarela/8.jpg" alt="Collar de plata con eslabones grandes oxidados y aretes a juego" class="galeria-photo">
       
 
       <!-- Duplicado EXACTO para que el loop no se corte (no lo edites) -->
-       <img src="./imagenes/pasarela/1.jpg" alt="Foto del taller 1" class="galeria-photo">
-      <img src="./imagenes/pasarela/2.jpg" alt="Foto del taller 1" class="galeria-photo">
-      <img src="./imagenes/pasarela/3.jpg" alt="Foto del taller 1" class="galeria-photo">
-      <img src="./imagenes/pasarela/4.jpg" alt="Foto del taller 1" class="galeria-photo">
-      <img src="./imagenes/pasarela/5.jpg" alt="Foto del taller 1" class="galeria-photo">
-      <img src="./imagenes/pasarela/6.jpg" alt="Foto del taller 1" class="galeria-photo">
-      <img src="./imagenes/pasarela/7.jpg" alt="Foto del taller 1" class="galeria-photo">
-      <img src="./imagenes/pasarela/8.jpg" alt="Foto del taller 1" class="galeria-photo">
+      <img src="./imagenes/pasarela/1.jpg" alt="" aria-hidden="true" class="galeria-photo">
+      <img src="./imagenes/pasarela/2.jpg" alt="" aria-hidden="true" class="galeria-photo">
+      <img src="./imagenes/pasarela/3.jpg" alt="" aria-hidden="true" class="galeria-photo">
+      <img src="./imagenes/pasarela/4.jpg" alt="" aria-hidden="true" class="galeria-photo">
+      <img src="./imagenes/pasarela/5.jpg" alt="" aria-hidden="true" class="galeria-photo">
+      <img src="./imagenes/pasarela/6.jpg" alt="" aria-hidden="true" class="galeria-photo">
+      <img src="./imagenes/pasarela/7.jpg" alt="" aria-hidden="true" class="galeria-photo">
+      <img src="./imagenes/pasarela/8.jpg" alt="" aria-hidden="true" class="galeria-photo">
     </div>
   </div>
 </section>
@@ -1211,13 +1346,13 @@ footer {
 <section class="section historia reveal" id="historia">
   <div class="historia-inner">
    
-    <img class="historia-img-wrap" src="./imagenes/personas/papayyo.jpg" alt="FOTO DEL SR MELESIO RODRIGUEZ">
+    <img class="historia-img-wrap" src="./imagenes/personas/papayyo.jpg" alt="El Sr. Melesio Rodríguez junto a su hijo Emilio en el taller">
     <div>
       <p class="section-tag">Historia</p>
       <h2>Nuestra <em>historia</em></h2>
-      <p>Todo comenzó cuando yo era joven y mi papá —ese señor sonriente, enojon y tan trabajador de la foto— me enseñó este bonito oficio. Él empezó mucho antes que yo, en el taller <strong>"Las Delicias" </strong> de la diseñadora <strong>Margot de Taxco </strong>  (puedes conocer más sobre ella <a href="https://www.wilsonsestatejewelry.com/pages/margot-de-taxco">aquí</a>).Mi padre Llegó a Taxco en 1940 desde Apizaco, Tlaxcala, siendo apenas un joven, y comenzó como velador los 16 años. Con el tiempo se convirtió en uno de los principales maestros del taller —lo que hoy sería La mano derecha del taller, formando a los demás plateros—. Su historia da para mucho más de lo podria escribir en un parrafo asi que te dejo la historia completa por aqui</p>
+      <p>Todo comenzó cuando yo era joven y mi papá —ese señor sonriente, enojón y tan trabajador de la foto— me enseñó este bonito oficio. Él empezó mucho antes que yo, en el taller <strong>"Las Delicias"</strong> de la diseñadora <strong>Margot de Taxco</strong> (puedes conocer más sobre ella <a href="https://www.wilsonsestatejewelry.com/pages/margot-de-taxco" target="_blank" rel="noopener">aquí</a>). Mi padre llegó a Taxco en 1940 desde Apizaco, Tlaxcala, siendo apenas un joven, y comenzó como velador a los 16 años. Con el tiempo se convirtió en uno de los principales maestros del taller —lo que hoy sería la mano derecha del taller, formando a los demás plateros.</p>
       <br>
-      <p>Mi padre me enseñó las técnicas de antes, las mismas con las que trabajó junto a Margot. Con el tiempo fuimos perfeccionando los diseños, porque antes no se contaba con las herramientas a la medida para un terminado tan detallado como el de hoy —aunque la esencia se mantiene: cada pieza sigue siendo cortada, calada y terminada una por una. Pocos conocen el origen real de estos diseños, pero a la gente —sobre todo a las nuevas generaciones— les sigue enamorando su forma tan particular y su acabado inconfundible. Soy <strong>Emilio Melesio Rodríguez Copado </strong>tengo 42 años, hijo del <strong>Sr. Melesio Rodríguez (1932- 2020) </strong> , maestro artesano joyero de toda la vida, y hoy continúo su legado y el de Margot. Esto es un poco de mi trabajo, espero que te guste.</p>
+      <p>Mi padre me enseñó las técnicas de antes, las mismas con las que trabajó junto a Margot. Con el tiempo fuimos perfeccionando los diseños, porque antes no se contaba con las herramientas a la medida para un terminado tan detallado como el de hoy —aunque la esencia se mantiene: cada pieza sigue siendo cortada, calada y terminada una por una. Pocos conocen el origen real de estos diseños, pero a la gente —sobre todo a las nuevas generaciones— les sigue enamorando su forma tan particular y su acabado inconfundible. Soy <strong>Emilio Melesio Rodríguez Copado</strong>, tengo 42 años, hijo del <strong>Sr. Melesio Rodríguez (1932-2020)</strong>, maestro artesano joyero de toda la vida, y hoy continúo su legado y el de Margot. Esto es un poco de mi trabajo, espero que te guste.</p>
     </div>
   </div>
 </section>
@@ -1233,160 +1368,188 @@ footer {
 <section class="section reveal" id="coleccion">
   <p class="section-tag">Colección</p>
   <h2>Nuestra <em>mercancía</em></h2>
-  <div class="cards-grid">
+  <!--
+    Cada tarjeta lleva:
+      data-carpeta  → carpeta donde están las fotos de la pieza
+      data-fotos    → cuántas fotos hay en esa carpeta (1.jpg, 2.jpg, 3.jpg…)
+      .card-desc    → descripción que se muestra en la ventana flotante
+    Para agregar más fotos a una pieza: copia 2.jpg, 3.jpg… a su carpeta y sube el número de data-fotos.
+  -->
+  <div class="cards-grid" id="cards-grid">
 
-    <article class="prod-card" data-name="Brazalete de Greca Unisex" data-material="Plata Ley .925" data-desc="Anillo en plata 925 con acabado pulido. Diseño minimalista inspirado en las fases de la luna. Disponible en tallas 5 al 10. Cada pieza está hecha y terminada a mano." onclick="openModal(this)">
-      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto del Anillo Luna">
-        <img src="./imagenes/Catalago/1/1.jpg" alt="Anillo Luna">
+    <article class="prod-card" data-carpeta="./imagenes/Catalago/1/" data-fotos="5">
+      <div class="card-img">
+        <img src="./imagenes/Catalago/1/1.jpg" alt="Brazalete de greca unisex en plata con acabado oxidado" loading="lazy" decoding="async">
       </div>
       <div class="card-info">
-        <div class="card-name">Brazalete de Greca Unisex con acabado en Oxido</div>
-        <div class="card-material">Plata Ley 950</div>
-        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+        <h3 class="card-name">Brazalete de greca unisex con acabado en óxido</h3>
+        <p class="card-material">Plata Ley .950</p>
+        <p class="card-desc" hidden>Brazalete unisex con motivo de grecas, trabajado a mano en plata. El acabado oxidado resalta el relieve del diseño y le da un carácter tradicional.</p>
+        <button type="button" class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></button>
       </div>
     </article>
 
-    <article class="prod-card" data-name="Aretes Geometría" data-material="Plata 925" data-desc="Aretes minimalistas con forma geométrica limpia. Plata 925 con acabado antialérgico. Ligeros y perfectos para uso diario o eventos especiales." onclick="openModal(this)">
-      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Geometría">
-        <img src="./imagenes/Catalago/2/1.jpg" alt="Anillo Luna">
+    <article class="prod-card" data-carpeta="./imagenes/Catalago/2/" data-fotos="5">
+      <div class="card-img">
+        <img src="./imagenes/Catalago/2/1.jpg" alt="Juego de hojas en plata con esmalte verde" loading="lazy" decoding="async">
       </div>
       <div class="card-info">
-        <div class="card-name">Juego de Hojas Verdes con esmalte</div>
-        <div class="card-material">Plata Ley 950</div>
-        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+        <h3 class="card-name">Juego de hojas verdes con esmalte</h3>
+        <p class="card-material">Plata Ley .950</p>
+        <p class="card-desc" hidden>Juego con diseño de hojas en plata, decorado con esmalte verde. Cada pieza se elabora y termina a mano en nuestro taller.</p>
+        <button type="button" class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></button>
       </div>
     </article>
 
-    <article class="prod-card" data-name="Pulsera Mínima" data-material="Plata 925" data-desc="Pulsera delgada de plata con broche ajustable. Elegante y discreta. Perfecta para usarla sola o combinarla con otras piezas de la colección." onclick="openModal(this)">
-      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Pulsera Mínima">
-        <img src="./imagenes/Catalago/3/1.jpg" alt="Anillo Luna">
+    <article class="prod-card" data-carpeta="./imagenes/Catalago/3/" data-fotos="1">
+      <div class="card-img">
+        <img src="./imagenes/Catalago/3/1.jpg" alt="Juego de plata modelo 5436" loading="lazy" decoding="async">
       </div>
       <div class="card-info">
-        <div class="card-name">Juego #5436</div>
-        <div class="card-material">Plata Ley 950</div>
-        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+        <h3 class="card-name">Juego #5436</h3>
+        <p class="card-material">Plata Ley .950</p>
+        <p class="card-desc" hidden>Juego de piezas en plata elaborado a mano en nuestro taller. Pregúntanos por los detalles y medidas de este modelo.</p>
+        <button type="button" class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></button>
       </div>
     </article>
 
-    <article class="prod-card" data-name="Collar Trace" data-material="Plata 925" data-desc="Collar fino de cadena en plata 925 con colgante geométrico. Longitud ajustable. Una pieza versátil que va con cualquier estilo." onclick="openModal(this)">
-      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Collar Trace">
-        <img src="./imagenes/Catalago/4/1.jpg" alt="Anillo Luna">
+    <article class="prod-card" data-carpeta="./imagenes/Catalago/4/" data-fotos="6">
+      <div class="card-img">
+        <img src="./imagenes/Catalago/4/1.jpg" alt="Juego de hojas en plata modelo 4564" loading="lazy" decoding="async">
       </div>
       <div class="card-info">
-        <div class="card-name">Juego de Hojas #4564</div>
-        <div class="card-material">Plata Ley 950</div>
-        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+        <h3 class="card-name">Juego de hojas #4564</h3>
+        <p class="card-material">Plata Ley .950</p>
+        <p class="card-desc" hidden>Juego con motivo de hojas trabajado en plata. Un diseño inspirado en la naturaleza, hecho y terminado a mano.</p>
+        <button type="button" class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></button>
       </div>
     </article>
 
-    <article class="prod-card" data-name="Anillo Banda" data-material="Plata 925" data-desc="Banda lisa de plata 925 con acabado mate. Ancho 3mm. Ideal como alianza o como parte de un stack. Disponible en todas las tallas." onclick="openModal(this)">
-      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Anillo Banda">
-        <img src="./imagenes/Catalago/5/1.jpg" alt="Anillo Luna">
+    <article class="prod-card" data-carpeta="./imagenes/Catalago/5/" data-fotos="5">
+      <div class="card-img">
+        <img src="./imagenes/Catalago/5/1.jpg" alt="Juego de pájaros en plata modelo 5676" loading="lazy" decoding="async">
       </div>
       <div class="card-info">
-        <div class="card-name">Juego de Pajaros #5676</div>
-       <div class="card-material">Plata Ley 950</div>
-        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+        <h3 class="card-name">Juego de pájaros #5676</h3>
+        <p class="card-material">Plata Ley .950</p>
+        <p class="card-desc" hidden>Juego con figuras de pájaros elaborado en plata. Una pieza llena de detalle, hecha y terminada a mano.</p>
+        <button type="button" class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></button>
       </div>
     </article>
 
-    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
-      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
-        <img src="./imagenes/Catalago/6/1.jpg" alt="Anillo Luna">
+    <article class="prod-card" data-carpeta="./imagenes/Catalago/6/" data-fotos="5">
+      <div class="card-img">
+        <img src="./imagenes/Catalago/6/1.jpg" alt="Juego de plata modelo 1232" loading="lazy" decoding="async">
       </div>
       <div class="card-info">
-        <div class="card-name">Juego de Plata #1232</div>
-        <div class="card-material">Plata Ley 950</div>
-        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+        <h3 class="card-name">Juego de plata #1232</h3>
+        <p class="card-material">Plata Ley .950</p>
+        <p class="card-desc" hidden>Juego de piezas en plata elaborado a mano en nuestro taller. Pregúntanos por los detalles y medidas de este modelo.</p>
+        <button type="button" class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></button>
       </div>
     </article>
 
-    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
-      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
-        <img src="./imagenes/Catalago/7/1.jpg" alt="Anillo Luna">
+    <article class="prod-card" data-carpeta="./imagenes/Catalago/7/" data-fotos="6">
+      <div class="card-img">
+        <img src="./imagenes/Catalago/7/1.jpg" alt="Collar de víbora en plata con detalles en esmalte negro" loading="lazy" decoding="async">
       </div>
       <div class="card-info">
-        <div class="card-name">Collar de Vibora con detalles en esmalte color negro</div>
-        <div class="card-material">Plata Ley 950</div>
-        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+        <h3 class="card-name">Collar de víbora con detalles en esmalte negro</h3>
+        <p class="card-material">Plata Ley .950</p>
+        <p class="card-desc" hidden>Collar con figura de víbora trabajado en plata, con detalles en esmalte negro que resaltan el diseño. Hecho y terminado a mano.</p>
+        <button type="button" class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></button>
       </div>
     </article>
 
-    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
-      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
-        <img src="./imagenes/Catalago/8/1.jpg" alt="Anillo Luna">
+    <article class="prod-card" data-carpeta="./imagenes/Catalago/8/" data-fotos="5">
+      <div class="card-img">
+        <img src="./imagenes/Catalago/8/1.jpg" alt="Brazalete calado en plata modelo 4453" loading="lazy" decoding="async">
       </div>
       <div class="card-info">
-        <div class="card-name">Brazalete Calado #4453</div>
-        <div class="card-material">Plata Ley 950</div>
-        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+        <h3 class="card-name">Brazalete calado #4453</h3>
+        <p class="card-material">Plata Ley .950</p>
+        <p class="card-desc" hidden>Brazalete en plata con trabajo de calado, una técnica artesanal que forma el diseño a partir de cortes en el metal.</p>
+        <button type="button" class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></button>
       </div>
     </article>
 
-    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
-      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
-        <img src="./imagenes/Catalago/9/1.jpg" alt="Anillo Luna">
+    <article class="prod-card" data-carpeta="./imagenes/Catalago/9/" data-fotos="5">
+      <div class="card-img">
+        <img src="./imagenes/Catalago/9/1.jpg" alt="Juego de hojas en plata con piedra preciosa" loading="lazy" decoding="async">
       </div>
       <div class="card-info">
-        <div class="card-name">Juego de hojas con piedra preciosa </div>
-        <div class="card-material">Plata Ley 950</div>
-        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+        <h3 class="card-name">Juego de hojas con piedra preciosa</h3>
+        <p class="card-material">Plata Ley .950</p>
+        <p class="card-desc" hidden>Juego con diseño de hojas en plata, acompañado de piedra preciosa. Cada pieza se elabora y termina a mano.</p>
+        <button type="button" class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></button>
       </div>
     </article>
 
-    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
-      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
-        <img src="./imagenes/Catalago/10/1.jpg" alt="Anillo Luna">
+    <article class="prod-card" data-carpeta="./imagenes/Catalago/10/" data-fotos="1">
+      <div class="card-img">
+        <img src="./imagenes/Catalago/10/1.jpg" alt="Juego de plata modelo 1212 con acabado oxidado" loading="lazy" decoding="async">
       </div>
       <div class="card-info">
-        <div class="card-name">Juego #1212 con acacado en oxido </div>
-        <div class="card-material">Plata Ley 950</div>
-        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+        <h3 class="card-name">Juego #1212 con acabado en óxido</h3>
+        <p class="card-material">Plata Ley .950</p>
+        <p class="card-desc" hidden>Juego en plata con acabado oxidado que resalta los detalles del diseño. Hecho y terminado a mano en nuestro taller.</p>
+        <button type="button" class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></button>
       </div>
     </article>
 
-    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
-      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
-        <img src="./imagenes/Catalago/11/1.jpg" alt="Anillo Luna">
+    <article class="prod-card" data-carpeta="./imagenes/Catalago/11/" data-fotos="7">
+      <div class="card-img">
+        <img src="./imagenes/Catalago/11/1.jpg" alt="Juego de hojas en plata con esmalte azul" loading="lazy" decoding="async">
       </div>
       <div class="card-info">
-        <div class="card-name">Juego de hojas con esmalte azul </div>
-        <div class="card-material">Plata Ley 950</div>
-        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+        <h3 class="card-name">Juego de hojas con esmalte azul</h3>
+        <p class="card-material">Plata Ley .950</p>
+        <p class="card-desc" hidden>Juego con diseño de hojas en plata, decorado con esmalte azul. Cada pieza se elabora y termina a mano en nuestro taller.</p>
+        <button type="button" class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></button>
       </div>
     </article>
 
-    <article class="prod-card" data-name="Aretes Gota" data-material="Plata 925" data-desc="Aretes colgantes en forma de gota con acabado espejo. Plata 925, anillo de presión incluido. Perfectos para acompañar un look elegante." onclick="openModal(this)">
-      <div class="card-img" data-label="foto del producto" role="img" aria-label="Foto de Aretes Gota">
-        <img src="./imagenes/Catalago/12/1.jpg" alt="Anillo Luna">
+    <article class="prod-card" data-carpeta="./imagenes/Catalago/12/" data-fotos="5">
+      <div class="card-img">
+        <img src="./imagenes/Catalago/12/1.jpg" alt="Brazalete de grecas calado en plata con terminación oxidada" loading="lazy" decoding="async">
       </div>
       <div class="card-info">
-        <div class="card-name">Brazalete de Grecas calado con terminacion en oxidado
-        </div>
-        <div class="card-material">Plata Ley 950</div>
-        <div class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></div>
+        <h3 class="card-name">Brazalete de grecas calado con terminación en oxidado</h3>
+        <p class="card-material">Plata Ley .950</p>
+        <p class="card-desc" hidden>Brazalete con motivo de grecas y trabajo de calado, terminado en oxidado para dar profundidad al diseño. Hecho a mano en plata.</p>
+        <button type="button" class="card-cta">Ver más <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h6M5.5 2l3 3-3 3"/></svg></button>
       </div>
     </article>
 
   </div>
 </section>
 
-<!-- MODAL -->
-<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
-  <div class="modal" id="modal">
+<!-- MODAL: ventana flotante con galería de la pieza -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
     <div class="modal-handle" aria-hidden="true"></div>
     <div class="modal-header">
       <h3 class="modal-title" id="modal-title-text">Producto</h3>
-      <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">✕</button>
+      <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar">✕</button>
     </div>
-    <p class="modal-subtitle" id="modal-material">Plata 925</p>
-    <div class="modal-photos">
-      <div class="modal-photo large">foto principal</div>
-      <div class="modal-photo">foto 2</div>
-      <div class="modal-photo">foto 3</div>
+    <p class="modal-subtitle" id="modal-material"></p>
+
+    <div class="modal-gallery">
+      <div class="modal-main" id="modal-main">
+        <img id="modal-img" src="" alt="">
+        <button type="button" class="modal-nav prev" id="modal-prev" aria-label="Foto anterior">
+          <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6.5 2l-3 3 3 3"/></svg>
+        </button>
+        <button type="button" class="modal-nav next" id="modal-next" aria-label="Foto siguiente">
+          <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 2l3 3-3 3"/></svg>
+        </button>
+        <span class="modal-counter" id="modal-counter" aria-live="polite"></span>
+      </div>
+      <div class="modal-thumbs" id="modal-thumbs"></div>
     </div>
+
     <p class="modal-desc" id="modal-desc"></p>
-    <button class="modal-btn" onclick="closeModal()">Preguntar sobre esta pieza</button>
+    <a class="modal-btn" id="modal-whatsapp" href="https://wa.me/527621118003" target="_blank" rel="noopener">Preguntar sobre esta pieza</a>
   </div>
 </div>
 
@@ -1405,8 +1568,19 @@ footer {
       <div class="melesio-gallery" id="melesio-gallery">
         <img src="./imagenes/seccion-melesio-sr/1.jpg" alt="Sr. Melesio Rodríguez, maestro artesano" class="melesio-slide active">
         <img src="./imagenes/seccion-melesio-sr/2.jpg" alt="Sr. Melesio Rodríguez en el taller" class="melesio-slide">
-        <img src="./imagenes/Melesio/3.jpg" alt="Sr. Melesio Rodríguez trabajando la plata" class="melesio-slide">
-        <img src="./imagenes/Melesio/4.jpg" alt="Sr. Melesio Rodríguez, reconocimiento" class="melesio-slide">
+        <img src="./imagenes/seccion-melesio-sr/3.jpg" alt="Sr. Melesio Rodríguez trabajando la plata" class="melesio-slide">
+        <img src="./imagenes/seccion-melesio-sr/4.jpg" alt="Sr. Melesio Rodríguez, reconocimiento" class="melesio-slide">
+        
+        <img src="./imagenes/seccion-melesio-sr/5.jpg" alt="Sr. Melesio Rodríguez, reconocimiento" class="melesio-slide">
+        <img src="./imagenes/seccion-melesio-sr/6.jpg" alt="Sr. Melesio Rodríguez, reconocimiento" class="melesio-slide">
+        <img src="./imagenes/seccion-melesio-sr/7.jpg" alt="Sr. Melesio Rodríguez, reconocimiento" class="melesio-slide">
+        <img src="./imagenes/seccion-melesio-sr/8.jpg" alt="Sr. Melesio Rodríguez, reconocimiento" class="melesio-slide">
+        <img src="./imagenes/seccion-melesio-sr/9.jpg" alt="Sr. Melesio Rodríguez, reconocimiento" class="melesio-slide">
+        <img src="./imagenes/seccion-melesio-sr/10.jpg" alt="Sr. Melesio Rodríguez, reconocimiento" class="melesio-slide">
+        <img src="./imagenes/seccion-melesio-sr/11.jpg" alt="Sr. Melesio Rodríguez, reconocimiento" class="melesio-slide">
+        
+        
+        
 
         <button class="melesio-arrow prev" id="melesio-prev" aria-label="Foto anterior">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg>
@@ -1420,15 +1594,24 @@ footer {
         <button class="melesio-dot" aria-label="Ver foto 2"></button>
         <button class="melesio-dot" aria-label="Ver foto 3"></button>
         <button class="melesio-dot" aria-label="Ver foto 4"></button>
+        <button class="melesio-dot" aria-label="Ver foto 5"></button>
+        <button class="melesio-dot" aria-label="Ver foto 6"></button>
+        <button class="melesio-dot" aria-label="Ver foto 7"></button>
+        <button class="melesio-dot" aria-label="Ver foto 8"></button>
+        <button class="melesio-dot" aria-label="Ver foto 9"></button>
+        <button class="melesio-dot" aria-label="Ver foto 10"></button>
+        <button class="melesio-dot" aria-label="Ver foto 11"></button>
+
+        
       </div>
     </div>
 
     <div>
       <p class="section-tag">Reconocimiento</p>
       <h2>El maestro <em>Melesio Rodríguez</em></h2>
-      <p>La trayectoria del Sr. Melesio Rodríguez ha sido documentada más allá de 
+      <p>La trayectoria del Sr. Melesio Rodríguez ha sido documentada más allá de
         nuestro propio taller. Su técnica y su paso por el legado de Margot de
-         Taxco aparecen mencionados en diferentes artículos y videos, puedes ver un documental donde narra su historia en el siguiente video(<a href="https://www.youtube.com/watch?v=bD3v6eDIi0w" target="_blank" rel="noopener" class="inline-link">click aqui</a>)
+        Taxco aparecen mencionados en diferentes artículos y videos. Puedes ver un documental donde narra su historia en el siguiente video (<a href="https://www.youtube.com/watch?v=bD3v6eDIi0w" target="_blank" rel="noopener" class="inline-link">clic aquí</a>).</p>
       <br>
       <p>Su historia forma parte de la memoria viva del oficio en Guerrero, y sigue siendo referencia para quienes buscan entender el verdadero trabajo artesanal detrás de la plata mexicana.</p>
     </div>
@@ -1446,7 +1629,7 @@ footer {
 <section class="section contacto reveal" id="contacto">
   <p class="section-tag">Contacto</p>
   <h2>Hablemos <em>hoy</em></h2>
-  <p>¿Tienes, alguna pregunta sobre una pieza o quieres hacer un pedido personalizado? Escríbenos directo.</p>
+  <p>¿Tienes alguna pregunta sobre una pieza o quieres hacer un pedido personalizado? Escríbenos directo.</p>
 
   <div class="contact-grid">
 
@@ -1456,18 +1639,18 @@ footer {
       </div>
       <div class="contact-text">
         <span class="contact-label">WhatsApp</span>
-        <span class="contact-value">+52 111 80 03</span>
+        <span class="contact-value">+52 762 111 80 03</span>
       </div>
       <svg class="contact-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
     </a>
 
-    <a href="tel:+52XXXXXXXXXX" class="contact-card phone">
+    <a href="tel:+527621554520" class="contact-card phone">
       <div class="contact-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       </div>
       <div class="contact-text">
         <span class="contact-label">Teléfono Secundario</span>
-        <span class="contact-value">+52 155 45 20</span>
+        <span class="contact-value">+52 762 155 45 20</span>
       </div>
       <svg class="contact-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
     </a>
@@ -1495,11 +1678,11 @@ footer {
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
-    <div class="footer-logo">Joyería Melesio Rodríguez.</div>
+    <div class="footer-logo">Joyería Melesio Rodriguez.</div>
     <div class="footer-copy">© 2026 · Hecho con amor en México</div>
   </div>
   <p class="footer-legal">
-    Todas las fotografías y el contenido de este sitio son originales y propiedad de Joyería Melesio Rodríguez. Queda prohibida su reproducción total o parcial sin autorización previa; su uso no autorizado podrá derivar en las acciones legales correspondientes.
+    Todas las fotografías y el contenido de este sitio son originales y propiedad de Joyería Melesio Rodriguez. Queda prohibida su reproducción total o parcial sin autorización previa; su uso no autorizado podrá derivar en las acciones legales correspondientes.
   </p>
 </footer>
 
@@ -1524,28 +1707,126 @@ footer {
     });
   });
 
-  /* ── MODAL ── */
+  /* ── COLECCIÓN: ventana flotante con galería ── */
+  const WHATSAPP = '527621118003';
   const backdrop = document.getElementById('modal-backdrop');
+  const modal = document.getElementById('modal');
+  const modalMain = document.getElementById('modal-main');
+  const modalImg = document.getElementById('modal-img');
+  const modalPrev = document.getElementById('modal-prev');
+  const modalNext = document.getElementById('modal-next');
+  const modalCounter = document.getElementById('modal-counter');
+  const modalThumbs = document.getElementById('modal-thumbs');
+  const modalClose = document.getElementById('modal-close');
+  const modalWhatsapp = document.getElementById('modal-whatsapp');
+
+  let fotos = [];
+  let fotoIndex = 0;
+  let fotoAlt = '';
+  let lastCard = null;
+
+  // Prepara cada tarjeta: nombre accesible del botón y etiqueta "N fotos"
+  document.querySelectorAll('.prod-card').forEach(card => {
+    const name = card.querySelector('.card-name').textContent.trim();
+    const total = Number(card.dataset.fotos) || 1;
+    card.querySelector('.card-cta').setAttribute('aria-label', `Ver más fotos de ${name}`);
+    if (total > 1) {
+      const badge = document.createElement('span');
+      badge.className = 'card-count';
+      badge.textContent = `${total} fotos`;
+      card.querySelector('.card-img').appendChild(badge);
+    }
+  });
+
+  document.getElementById('cards-grid').addEventListener('click', (e) => {
+    const btn = e.target.closest('.card-cta');
+    if (btn) openModal(btn.closest('.prod-card'));
+  });
 
   function openModal(card) {
-    document.getElementById('modal-title-text').textContent = card.dataset.name;
-    document.getElementById('modal-material').textContent = card.dataset.material;
-    document.getElementById('modal-desc').textContent = card.dataset.desc;
+    const name = card.querySelector('.card-name').textContent.trim();
+    const total = Number(card.dataset.fotos) || 1;
+    const carpeta = card.dataset.carpeta;
+
+    fotos = Array.from({ length: total }, (_, i) => `${carpeta}${i + 1}.jpg`);
+    fotoAlt = card.querySelector('.card-img img').alt;
+    lastCard = card;
+
+    document.getElementById('modal-title-text').textContent = name;
+    document.getElementById('modal-material').textContent = card.querySelector('.card-material').textContent;
+    document.getElementById('modal-desc').textContent = card.querySelector('.card-desc').textContent.trim();
+
+    const mensaje = `Hola, me interesa la pieza "${name}". ¿Me pueden dar más información?`;
+    modalWhatsapp.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+
+    // Flechas, contador y miniaturas solo si hay más de una foto
+    const variasFotos = total > 1;
+    modalPrev.hidden = modalNext.hidden = modalCounter.hidden = modalThumbs.hidden = !variasFotos;
+
+    modalThumbs.innerHTML = '';
+    if (variasFotos) {
+      fotos.forEach((src, i) => {
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.className = 'modal-thumb';
+        thumb.setAttribute('aria-label', `Ver foto ${i + 1}`);
+        thumb.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
+        thumb.addEventListener('click', () => showFoto(i));
+        modalThumbs.appendChild(thumb);
+      });
+    }
+
+    showFoto(0);
     backdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
+    modal.scrollTop = 0;
+    modalClose.focus();
+  }
+
+  function showFoto(i) {
+    fotoIndex = (i + fotos.length) % fotos.length;
+    modalImg.src = fotos[fotoIndex];
+    modalImg.alt = fotos.length > 1
+      ? `${fotoAlt} (foto ${fotoIndex + 1} de ${fotos.length})`
+      : fotoAlt;
+    modalCounter.textContent = `${fotoIndex + 1} / ${fotos.length}`;
+    modalThumbs.querySelectorAll('.modal-thumb').forEach((t, j) => {
+      t.setAttribute('aria-current', j === fotoIndex);
+    });
   }
 
   function closeModal() {
+    if (!backdrop.classList.contains('open')) return;
     backdrop.classList.remove('open');
     document.body.style.overflow = '';
+    if (lastCard) lastCard.querySelector('.card-cta').focus();
   }
+
+  modalClose.addEventListener('click', closeModal);
+  modalPrev.addEventListener('click', () => showFoto(fotoIndex - 1));
+  modalNext.addEventListener('click', () => showFoto(fotoIndex + 1));
 
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) closeModal();
   });
 
   document.addEventListener('keydown', (e) => {
+    if (!backdrop.classList.contains('open')) return;
     if (e.key === 'Escape') closeModal();
+    if (fotos.length > 1 && e.key === 'ArrowLeft') showFoto(fotoIndex - 1);
+    if (fotos.length > 1 && e.key === 'ArrowRight') showFoto(fotoIndex + 1);
+  });
+
+  // Deslizar con el dedo para cambiar de foto en celular
+  let touchX = null;
+  modalMain.addEventListener('touchstart', (e) => {
+    touchX = e.touches[0].clientX;
+  }, { passive: true });
+  modalMain.addEventListener('touchend', (e) => {
+    if (touchX === null || fotos.length < 2) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) showFoto(fotoIndex + (dx < 0 ? 1 : -1));
+    touchX = null;
   });
 
   /* ── GALERÍA MELESIO (flechas + dots) ── */
